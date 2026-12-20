@@ -18,6 +18,11 @@ products <- list(
     id = "polaroid", title = "OURBIRTHDAY 1:1 拍立得合照", mode = "member",
     url = "https://www.kmonstar.com.tw/products/270102-ourbirthday-1st-single-album-our-birthday-11-%E6%8B%8D%E7%AB%8B%E5%BE%97%E5%90%88%E7%85%A7%E6%B4%BB%E5%8B%95-in-taipei.json",
     deadline = as.POSIXct("2026-12-21 23:59:00", tz = "Asia/Taipei")
+  ),
+  list(
+    id = "polaroid71", title = "OURBIRTHDAY 7:1 拍立得合照", mode = "total",
+    url = "https://www.kmonstar.com.tw/products/270102-ourbirthday-1st-single-album-our-birthday-71-%E6%8B%8D%E7%AB%8B%E5%BE%97%E5%90%88%E7%85%A7%E6%B4%BB%E5%8B%95-in-taipei.json",
+    deadline = as.POSIXct("2026-12-21 23:59:00", tz = "Asia/Taipei")
   )
 )
 # mode = "total"  只看總量（variant 是同意勾選框那種）
