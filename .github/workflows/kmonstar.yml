@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "kmonstar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kmonstar_log.csv docs/index.html
+          git add log_*.csv docs/index.html
           if git diff --cached --quiet; then
             echo "無變化，不提交"
           else
