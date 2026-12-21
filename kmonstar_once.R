@@ -99,15 +99,29 @@ for (p in products) {
   }
 
   if (!is.null(log) && nrow(log) > 0) {
+    log$dt <- as.POSIXct(log$time, tz = "Asia/Taipei")
+    now <- Sys.time()
+    # 某成員在「幾分鐘前」的已售（取該時間點之前最後一筆；沒有就用最早一筆）
+    sold_ago <- function(member, mins) {
+      rows <- log[log$member == member, ]
+      past <- rows[rows$dt <= now - mins * 60, ]
+      if (nrow(past) > 0) tail(past$sold, 1) else rows$sold[1]
+    }
     latest <- do.call(rbind, lapply(split(log, log$member), tail, 1))
     latest <- latest[order(-latest$sold), ]
+    latest$d5 <- latest$sold - sapply(latest$member, sold_ago, mins = 5)
+    latest$d60 <- latest$sold - sapply(latest$member, sold_ago, mins = 60)
+    fmt_delta <- function(x) ifelse(x > 0, paste0("+", x), as.character(x))
     member_rows <- paste0("<tr><td>", latest$member, "</td><td>", latest$sold,
+                          "</td><td>", fmt_delta(latest$d5),
+                          "</td><td>", fmt_delta(latest$d60),
                           "</td><td>", latest$time, "</td></tr>", collapse = "\n")
     sections <- c(sections, sprintf(
-      '<div class="card"><h1>%s</h1><div class="sub">總已售</div>
+      '<div class="card"><h1>%s</h1><div class="sub">總已售（近5分鐘 %s／近1小時 %s）</div>
        <div class="big">%d</div>
-       <table><tr><th>成員</th><th>已售</th><th>最後變化</th></tr>%s</table></div>',
-      p$title, sum(latest$sold), member_rows))
+       <table><tr><th>成員</th><th>已售</th><th>近5分鐘</th><th>近1小時</th><th>最後變化</th></tr>%s</table></div>',
+      p$title, fmt_delta(sum(latest$d5)), fmt_delta(sum(latest$d60)),
+      sum(latest$sold), member_rows))
   }
 }
 
