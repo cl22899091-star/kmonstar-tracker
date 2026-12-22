@@ -38,6 +38,21 @@ products <- list(
     id = "nmixx_polaroid", title = "NMIXX 1:1 拍立得合照", mode = "member",
     url = "https://www.kmonstar.com.tw/products/%E6%87%89%E5%8B%9F-270117-nmixx-6th-ep-strange-muse-11-%E6%8B%8D%E7%AB%8B%E5%BE%97%E5%90%88%E7%85%A7%E6%B4%BB%E5%8B%95-in-taipei.json",
     deadline = as.POSIXct("2026-12-26 23:59:00", tz = "Asia/Taipei")
+  ),
+  list(
+    id = "obd2_fansign", title = "OURBIRTHDAY 二輪台北簽名會", mode = "total",
+    url = "https://www.kmonstar.com.tw/products/270103-ourbirthday-1st-single-album-our-birthday-%E5%B0%88%E8%BC%AF%E7%99%BC%E8%A1%8C%E7%B4%80%E5%BF%B5%E7%B0%BD%E5%90%8D%E6%9C%83-in-taipei.json",
+    deadline = as.POSIXct("2026-12-28 23:59:00", tz = "Asia/Taipei")
+  ),
+  list(
+    id = "obd2_polaroid", title = "OURBIRTHDAY 二輪 1:1 拍立得合照", mode = "member",
+    url = "https://www.kmonstar.com.tw/products/270103-ourbirthday-1st-single-album-our-birthday-11-%E6%8B%8D%E7%AB%8B%E5%BE%97%E5%90%88%E7%85%A7%E6%B4%BB%E5%8B%95-in-taipei.json",
+    deadline = as.POSIXct("2026-12-28 23:59:00", tz = "Asia/Taipei")
+  ),
+  list(
+    id = "obd2_deco", title = "OURBIRTHDAY 二輪 1:1 咕卡活動", mode = "member",
+    url = "https://www.kmonstar.com.tw/products/270103-ourbirthday-1st-single-album-our-birthday-11-%E5%92%95%E5%8D%A1%E6%B4%BB%E5%8B%95-in-taipei.json",
+    deadline = as.POSIXct("2026-12-28 23:59:00", tz = "Asia/Taipei")
   )
 )
 # mode = "total"  只看總量（variant 是同意勾選框那種）
