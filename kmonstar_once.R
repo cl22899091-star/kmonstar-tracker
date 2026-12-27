@@ -24,11 +24,11 @@ products <- list(
     url = "https://www.kmonstar.com.tw/products/270103-ourbirthday-1st-single-album-our-birthday-11-%E5%92%95%E5%8D%A1%E6%B4%BB%E5%8B%95-in-taipei.json",
     deadline = as.POSIXct("2026-12-28 23:59:00", tz = "Asia/Taipei")
   ),
-   list(
+  list(
     id = "evnne_deco", title = "EVNNE 特別一對一咕卡套活動", mode = "member",
     url = "https://www.kmonstar.com.tw/products/%E6%87%89%E5%8B%9F-270110-evnne-6th-mini-album-on-our-noise-%E7%89%B9%E5%88%A5%E4%B8%80%E5%B0%8D%E4%B8%80%E5%92%95%E5%8D%A1%E5%A5%97%E6%B4%BB%E5%8B%95-in-taipei.json",
     deadline = as.POSIXct("2026-12-28 23:59:00", tz = "Asia/Taipei")
-  )     
+  )
 )
 # mode = "total"  只看總量（variant 是同意勾選框那種）
 # mode = "member" 分成員（option1 是成員名那種）
@@ -106,12 +106,28 @@ for (p in products) {
                           "</td><td>", fmt_delta(latest$d5),
                           "</td><td>", fmt_delta(latest$d60),
                           "</td><td>", latest$time, "</td></tr>", collapse = "\n")
+    # 數量有變動就記錄：同一時間點的各成員變化加總成一列，最新在最上面，最多 50 列
+    chg <- log[!is.na(log$change) & log$change != 0, ]
+    if (nrow(chg) > 0) {
+      agg <- aggregate(change ~ time, data = chg, sum)
+      agg <- agg[order(agg$time, decreasing = TRUE), ]
+      agg <- head(agg, 50)
+      fmt_time <- function(t) format(as.POSIXct(t, tz = "Asia/Taipei"), "%Y%m%d %H:%M")
+      change_rows <- paste0("<tr><td>", sapply(agg$time, fmt_time),
+                            "</td><td>", fmt_delta(agg$change), "張</td></tr>",
+                            collapse = "\n")
+      change_html <- sprintf(
+        '<div class="sub" style="margin-top:16px">數量變動紀錄（最新在最上面）</div>
+         <table><tr><th>時間</th><th>變動</th></tr>%s</table>', change_rows)
+    } else {
+      change_html <- '<div class="sub" style="margin-top:16px">數量變動紀錄：還沒有變動</div>'
+    }
     sections <- c(sections, sprintf(
       '<div class="card"><h1>%s</h1><div class="sub">總已售（近5分鐘 %s／近1小時 %s）</div>
        <div class="big">%d</div>
-       <table><tr><th>成員</th><th>已售</th><th>近5分鐘</th><th>近1小時</th><th>最後變化</th></tr>%s</table></div>',
+       <table><tr><th>成員</th><th>已售</th><th>近5分鐘</th><th>近1小時</th><th>最後變化</th></tr>%s</table>%s</div>',
       p$title, fmt_delta(sum(latest$d5)), fmt_delta(sum(latest$d60)),
-      sum(latest$sold), member_rows))
+      sum(latest$sold), member_rows, change_html))
   }
 }
 
